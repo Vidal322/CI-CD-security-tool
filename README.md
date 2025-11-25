@@ -1,93 +1,131 @@
-# Project
+# CI/CD Security Gatekeeper 🛡️
 
+## Project Overview
 
+A GitLab CI/CD pipeline that enforces secure coding practices by automatically running security analysis tools on every Merge Request. The system uses Policy-as-Code to determine whether code should be merged, blocked, or requires additional review based on security findings.
 
-## Getting started
+## Short Description
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+This project builds an automated security gatekeeper that integrates into the development workflow, catching vulnerabilities before they reach production. Using open-source tools (Semgrep, Trivy, OPA), the system scans code for security issues, evaluates findings against custom policies, and provides clear feedback to developers directly in their Merge Requests.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+**Key Features:**
+- Automated security scanning on every MR
+- Policy-based decision engine (allow/block/warn)
+- Waiver system for justified exceptions
+- Developer-friendly result presentation
+- Zero-cost implementation using OSS tools
 
-## Add your files
+## Team Members
+- Ema Martins - 202402794
+- José Miguel Isidro - 202006485
+- Pedro Simões - 202403063
+- Pedro Vidal Marcelino - 202108754
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Task Breakdown & Assignments
+
+### Phase 1: Infrastructure & Setup (Week 1)
+| Task | Assigned To | Deadline |
+|------|-------------|----------|
+| Set up GitLab repository and CI/CD pipeline | Member 1 | Nov 17 |
+| Create vulnerable demo application (Python/JS) | Member 2 | Nov 17 |
+| Install and configure Semgrep + Trivy locally | Member 3 | Nov 17 |
+| Set up Docker environment (if needed) | Member 4 | Nov 17 |
+
+### Phase 2: Security Tool Integration (Week 2-3)
+| Task | Assigned To | Deadline |
+|------|-------------|----------|
+| Implement Semgrep scanning stage in CI | Member 1 | Nov 26 |
+| Implement Trivy scanning stage in CI | Member 2 | Nov 26 |
+| Create result normalization script (findings.json) | Member 3 | Nov 29 |
+| Design waiver system structure (waivers.yaml) | Member 4 | Nov 29 |
+
+### Phase 3: Policy Engine (Week 4)
+| Task | Assigned To | Deadline |
+|------|-------------|----------|
+| Install and configure OPA | Member 1 | Dec 3 |
+| Write Rego policies (block HIGH/CRITICAL) | Member 2 | Dec 6 |
+| Implement CWE-based blocking rules | Member 3 | Dec 6 |
+| Create waiver validation logic in OPA | Member 4 | Dec 6 |
+
+### Phase 4: Integration & Automation (Week 5)
+| Task | Assigned To | Deadline |
+|------|-------------|----------|
+| Connect pipeline stages (scan → normalize → OPA) | Member 1 | Dec 10 |
+| Implement MR commenting with results | Member 2 | Dec 10 |
+| Create test merge requests (5+ scenarios) | Member 3 | Dec 12 |
+| Build demo scenarios (vulnerable + clean code) | Member 4 | Dec 12 |
+
+### Phase 5: Demo Preparation (Week 6)
+| Task | Assigned To | Deadline |
+|------|-------------|----------|
+| Measure FP/FN rates on test MRs | Member 1 | Dec 15 |
+| Calculate metrics (blocked vs allowed) | Member 2 | Dec 15 |
+| Prepare demo presentation (3-5 min) | Member 3 | Dec 16 |
+| Demo rehearsal | All Members | Dec 16 |
+
+### Phase 6: Evaluation & Documentation (Week 7-8)
+| Task | Assigned To | Deadline |
+|------|-------------|----------|
+| **Live Demo** | All Members | **Dec 17** |
+| Write evaluation report draft (4-6 pages) | Member 3 | Dec 22 |
+| Code cleanup and final documentation | Member 1 & Member 2 | Dec 24 |
+| Review and polish evaluation report | All Members | Dec 26 |
+| Final report compilation | Member 3 | Dec 27 |
+| **Final Submission** | All Members | **Dec 28** |
+
+## Expected Deliverables
+
+1. **GitLab Repository** with:
+   - Working CI/CD pipeline (.gitlab-ci.yml)
+   - Policy files (policy/ci.rego)
+   - Waiver system (scripts/waivers.yaml)
+   - Normalization scripts (scripts/normalize.py)
+   - Demo vulnerable application
+
+2. **Evaluation Report** (4-6 pages):
+   - Security effectiveness (FP/FN rates)
+   - CWE coverage analysis
+   - Developer experience assessment
+   - Lessons learned
+
+3. **Live Demo** (in-class):
+   - Show pipeline in action
+   - Demonstrate blocking/allowing scenarios
+   - Explain waiver system
+   - Present evaluation results
+
+## Technical Stack
+
+- **CI/CD Platform:** GitLab Free
+- **Static Analysis:** Semgrep OSS
+- **Dependency Scanning:** Trivy CLI
+- **Policy Engine:** Open Policy Agent (OPA/Rego)
+- **Container Runtime:** Docker CE (optional)
+- **Scripting:** Python 3.x
+
+## Success Metrics
+
+- Pipeline successfully blocks HIGH/CRITICAL vulnerabilities
+- Waiver system works with time-bound exceptions
+- False Positive rate < 30%
+- Clear, actionable feedback in MR comments
+- At least 3 different CWE types detected
+
+## Repository Structure
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.up.pt/SSE/meic2526/gr04/project.git
-git branch -M main
-git push -uf origin main
+/
+├── .gitlab-ci.yml              # CI/CD pipeline configuration
+├── policy/
+│   └── ci.rego                 # OPA security policies
+├── scripts/
+│   ├── normalize.py            # Convert scan outputs to unified format
+│   └── waivers.yaml            # Approved security exceptions
+├── demo/                       # Intentionally vulnerable demo app
+│   ├── app.py
+│   └── requirements.txt
+├── test-mrs/                   # Sample merge requests for testing
+└── docs/
+│   └── evaluation-report.pdf   # Final evaluation (due Dec 28)
+├── README.md                   # This document
 ```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.up.pt/SSE/meic2526/gr04/project/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.

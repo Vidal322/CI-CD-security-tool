@@ -1,0 +1,58 @@
+stages:
+  - build
+  - security
+
+variables:
+  DOCKER_DRIVER: overlay2
+
+build-security-image:
+  stage: build
+  image: docker:24
+  services:
+    - docker:24-dind
+  script:
+    - docker build -t security-tools .
+  artifacts:
+    expire_in: 1 week
+  only:
+    - main
+    - merge_requests
+
+semgrep-sast:
+  stage: security
+  image:
+    name: returntocorp/semgrep:latest
+    entrypoint: [""]
+  script:
+    - semgrep scan --config .semgrep.yaml --error .
+  artifacts:
+    reports:
+      sast: semgrep-report.json
+    paths:
+      - semgrep-report.json
+  only:
+    - merge_requests
+    - main
+
+trivy-fs:
+  stage: security
+  image:
+    name: aquasec/trivy:latest
+    entrypoint: [""]
+  script:
+    - trivy fs --severity HIGH,CRITICAL --exit-code 1 --no-progress .
+  only:
+    - merge_requests
+    - main
+
+trivy-image:
+  stage: security
+  image: docker:24
+  services:
+    - docker:24-dind
+  script:
+    - docker build -t app-image .
+    - trivy image --severity HIGH,CRITICAL --exit-code 1 --no-progress app-image
+  only:
+    - merge_requests
+    - main

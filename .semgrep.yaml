@@ -1,0 +1,19 @@
+configs:
+  - p/semgrep-best-practices
+  - p/owasp-top-ten
+  - p/secrets
+
+rules:
+  - id: no-eval
+    patterns:
+      - pattern: eval(...)
+    message: "Uso perigoso de eval encontrado."
+    severity: ERROR
+    languages: [javascript, python]
+
+  - id: raw-sql-warning
+    pattern: |
+      "SELECT " + ...
+    message: "Evita SQL construído com concatenação: possível SQL injection."
+    severity: WARNING
+    languages: [javascript, python, go]
