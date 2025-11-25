@@ -10,7 +10,7 @@ semgrep-sast:
     - semgrep scan --config .semgrep.yaml --error -o semgrep-report.json .
   artifacts:
     paths:
-      - semgrep.json
+      - semgrep-report.json
   only:
     - merge_requests
     - main
@@ -23,7 +23,10 @@ trivy-fs:
     name: aquasec/trivy:latest
     entrypoint: [""]
   script:
-    - trivy fs --format json -o trivy.json --severity HIGH,CRITICAL --exit-code 1 --no-progress .
+    - trivy fs --format json -o trivy-report.json --severity HIGH,CRITICAL --exit-code 1 --no-progress .
+  artifacts:
+    paths:
+      - trivy-report.json
   only:
     - merge_requests
     - main
