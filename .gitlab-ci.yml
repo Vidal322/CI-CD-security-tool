@@ -18,7 +18,7 @@ build-security-image:
     - main
     - merge_requests
   tags:
-    - i122-docker-runner-2  # This job will run on a runner with the tag "i122-docker-runner-2"
+    - docker  # This job will run on a runner with the tag "docker"
 
 
 semgrep-sast:
@@ -48,7 +48,7 @@ trivy-fs:
     - merge_requests
     - main
   tags:
-    - i122-docker-runner-2  # This job will run on a runner with the tag "i122-docker-runner-2"
+    - docker  # This job will run on a runner with the tag "docker"
 
 
 trivy-image:
@@ -63,4 +63,4 @@ trivy-image:
     - merge_requests
     - main
   tags:
-    - i122-docker-runner-2  # This job will run on a runner with the tag "i122-docker-runner-2"
+    - docker  # This job will run on a runner with the tag "docker"
