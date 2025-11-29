@@ -47,4 +47,6 @@ normalize-findings:
   only:
     - merge_requests
     - main
+  tags:
+    - docker
 
