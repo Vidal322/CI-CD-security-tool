@@ -7,7 +7,7 @@ semgrep-sast:
     name: returntocorp/semgrep:latest
     entrypoint: [""]
   script:
-    - semgrep scan --config .semgrep.yaml --error -o semgrep-report.json .
+    - semgrep scan --config .semgrep.yaml --error --verbose -o semgrep-report.json .
   artifacts:
     paths:
       - semgrep-report.json
