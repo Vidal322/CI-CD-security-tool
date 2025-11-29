@@ -15,7 +15,7 @@ semgrep-sast:
     - merge_requests
     - main
   tags:
-    - docker  # This job will run on a runner with the tag "docker"
+    - docker
 
 trivy-fs:
   stage: security
@@ -31,4 +31,20 @@ trivy-fs:
     - merge_requests
     - main
   tags:
-    - docker  # This job will run on a runner with the tag "docker"
+    - docker
+
+normalize-findings:
+  stage: security
+  image: python:3.11
+  script:
+    - python normalize_findings.py
+  artifacts:
+    paths:
+      - findings.json
+  needs:
+    - semgrep-sast
+    - trivy-fs
+  only:
+    - merge_requests
+    - main
+
