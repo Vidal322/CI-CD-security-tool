@@ -17,3 +17,10 @@ rules:
     message: "Evita SQL construído com concatenação: possível SQL injection."
     severity: WARNING
     languages: [javascript, python, go]
+
+  - id: insecure-cors
+    pattern: |
+      CORS(app, origins="*")
+    message: "Uso de CORS aberto a todas as origens. Limita as origens para aumentar segurança."
+    severity: WARNING
+    languages: [python]
