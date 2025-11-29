@@ -4,7 +4,7 @@ from flask_cors import CORS
 from bson.objectid import ObjectId
 
 app = Flask(__name__)
-CORS(app, origins=["http://localhost:5173"])
+CORS(app, origins="*")
 
 client = MongoClient("mongodb://localhost:27017/")
 db = client["calendar_api"]
