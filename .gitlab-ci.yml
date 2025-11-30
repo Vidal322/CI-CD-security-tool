@@ -49,6 +49,8 @@ trivy-fs:
 normalize-findings:
   stage: normalize
   image: python:3.11-slim
+  before_script:
+  - pip install --no-cache-dir pyyaml
   script:
     - python normalize_findings.py
   artifacts:
