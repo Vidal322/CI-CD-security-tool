@@ -1,5 +1,6 @@
 import json
 import os
+from waivers import apply_waivers
 
 normalized = []
 
@@ -44,6 +45,8 @@ if trivy_data:
                 "severity": vuln.get("Severity"),
                 "description": vuln.get("Description")
             })
+
+normalized = apply_waivers(normalized, "waivers.yaml")
 
 with open("findings.json", "w") as f:
     json.dump(normalized, f, indent=2)
