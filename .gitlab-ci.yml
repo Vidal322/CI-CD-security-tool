@@ -74,9 +74,10 @@ normalize-findings:
 # Stage 3: Policy evaluation with OPA (THIS is where blocking happens)
 policy-check:
   stage: policy
-  image: openpolicyagent/opa:latest
+  image:
+    name: openpolicyagent/opa:latest
+    entrypoint: [""]
   script:
-
     - opa eval --data policy/ci.rego --input findings.json "data.ci.decision" --format pretty
     - opa eval --data policy/ci.rego --input findings.json "data.ci.allow" | grep -q "true" || exit 1
   needs:
