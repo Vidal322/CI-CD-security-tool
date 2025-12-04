@@ -10,6 +10,9 @@ RUN wget https://github.com/aquasecurity/trivy/releases/latest/download/trivy_Li
     mv trivy /usr/local/bin/ && \
     rm -f trivy_Linux-64bit.tar.gz
 
+RUN wget https://github.com/open-policy-agent/opa/releases/latest/download/opa_linux_amd64_static -O /usr/local/bin/opa && \
+    chmod +x /usr/local/bin/opa
+
 WORKDIR /app
 COPY . /app
 

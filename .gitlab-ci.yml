@@ -1,6 +1,7 @@
 stages:
   - scan
   - normalize
+  - policy
 
 # Stage 1: Security Scans
 semgrep-sast:
@@ -68,3 +69,22 @@ normalize-findings:
     - main
   tags:
     - docker
+
+
+# Stage 3: Policy evaluation with OPA (THIS is where blocking happens)
+policy-check:
+  stage: policy
+  image: openpolicyagent/opa:latest
+  script:
+
+    - opa eval --data policy/ci.rego --input findings.json "data.ci.decision" --format pretty
+    - opa eval --data policy/ci.rego --input findings.json "data.ci.allow" | grep -q "true" || exit 1
+  needs:
+    - job: normalize-findings
+      artifacts: true
+  only:
+    - merge_requests
+    - main
+  tags:
+    - docker
+  allow_failure: false  # This WILL block merge if policy denies
