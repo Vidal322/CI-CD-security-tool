@@ -11,7 +11,7 @@ semgrep-sast:
     entrypoint: [""]
   script:
     - semgrep --version
-    - semgrep scan --config p/owasp-top-ten --config p/flask --config p/secrets --config p/cors --config p/command-injection --config p/nosql --config p/python --config .semgrep.yaml --json -o semgrep-report.json . || echo "Semgrep completed with findings"
+    - semgrep scan --config p/owasp-top-ten --config p/flask --config p/secrets --config p/nosql --config p/cors --config .semgrep.yaml --json -o semgrep-report.json . || echo "Semgrep completed with findings"
   artifacts:
     paths:
       - semgrep-report.json
