@@ -8,7 +8,7 @@ allow if {
 
 high_severity_findings contains finding if {
   finding := input[_]
-  finding.severity == "HIGH"
+  finding.severity in {"HIGH", "CRITICAL"}
 }
 
 decision := {
