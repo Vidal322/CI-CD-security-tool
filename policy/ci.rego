@@ -20,16 +20,16 @@ blocking_findings contains finding if {
 ################################################################################
 
 # Safe default if waivers.yaml isn’t present or has no waivers
-waiver_list := data.waivers.waivers if {
-  data.waivers.waivers
+waiver_list := data.waivers if {
+  data.waivers
 } else := [] if {
-  not data.waivers.waivers
+  not data.waivers
 }
 
-waiver_defaults := data.waivers.defaults if {
-  data.waivers.defaults
+waiver_defaults := data.defaults if {
+  data.defaults
 } else := {"action": "suppress"} if {
-  not data.waivers.defaults
+  not data.defaults
 }
 
 allowed_actions := {"suppress", "downgrade"}
