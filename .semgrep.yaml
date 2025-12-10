@@ -10,6 +10,8 @@ rules:
     message: "Uso perigoso de eval encontrado."
     severity: ERROR
     languages: [javascript, python]
+    metadata:
+      cwe: "CWE-95" # Improper Neutralization for Eval Injection
 
   - id: raw-sql-warning
     pattern: |
@@ -17,6 +19,8 @@ rules:
     message: "Evita SQL construído com concatenação: possível SQL injection."
     severity: WARNING
     languages: [javascript, python, go]
+    metadata:
+      cwe: "CWE-89" # SQL Injection
 
   - id: insecure-cors
     pattern: |
@@ -24,3 +28,5 @@ rules:
     message: "Uso de CORS aberto a todas as origens. Limita as origens para aumentar segurança."
     severity: WARNING
     languages: [python]
+    metadata:
+      cwe: "CWE-942" # Overly Permissive CORS Policy

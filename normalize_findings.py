@@ -18,6 +18,10 @@ def load_json_safe(path):
         print(f"[Warning] Failed to load {path}: {e}")
         return None
 
+def extract_semgrep_cwe(issue):
+    meta = issue.get("extra", {}).get("metadata", {})
+    return meta.get("cwe") or meta.get("cwe_id")
+
 # Semgrep
 semgrep_data = load_json_safe("semgrep-report.json")
 if semgrep_data:
@@ -28,7 +32,8 @@ if semgrep_data:
             "line": issue.get("start"),
             "rule": issue.get("check_id"),
             "message": issue.get("extra", {}).get("message"),
-            "severity": issue.get("extra", {}).get("severity")
+            "severity": issue.get("extra", {}).get("severity"),
+            "cwe": extract_semgrep_cwe(issue)
         })
 
 # Trivy
