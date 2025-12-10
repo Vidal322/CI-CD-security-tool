@@ -13,7 +13,13 @@ RUN wget https://github.com/aquasecurity/trivy/releases/latest/download/trivy_Li
 RUN wget https://github.com/open-policy-agent/opa/releases/latest/download/opa_linux_amd64_static -O /usr/local/bin/opa && \
     chmod +x /usr/local/bin/opa
 
+RUN useradd -m appuser
+
 WORKDIR /app
 COPY . /app
+
+RUN chown -R appuser:appuser /app
+
+USER appuser
 
 ENTRYPOINT ["/bin/bash"]
