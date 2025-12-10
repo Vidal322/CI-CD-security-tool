@@ -154,10 +154,17 @@ waiver_errors[w.id] contains {
 } if {
   w := waiver_list[_]
   waiver_action(w) == "downgrade"
-  (
-    not has_field(w, "target_severity") or
-    (has_field(w, "target_severity") and not w.target_severity in allowed_severities)
-  )
+  not has_field(w, "target_severity")
+} 
+
+waiver_errors[w.id] contains {
+  "code": "invalid_target_severity",
+  "value": w.target_severity,
+} if {
+  w := waiver_list[_]
+  waiver_action(w) == "downgrade"
+  has_field(w, "target_severity")
+  not w.target_severity in allowed_severities
 }
 
 # 9) If action == suppress, target_severity MUST NOT be set
