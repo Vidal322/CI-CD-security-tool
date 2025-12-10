@@ -1,7 +1,7 @@
 package ci
 
 import rego.v1
-import future_time
+import future.time
 
 ########################################
 # Core blocking logic
