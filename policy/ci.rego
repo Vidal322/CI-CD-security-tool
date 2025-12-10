@@ -2,24 +2,24 @@ package ci
 
 import rego.v1
 
-########################################
+################################################################################
 # Core blocking logic
-########################################
+################################################################################
 
 default allow := false
 
-# Findings that still block the pipeline (after Python has already
-# applied waivers/suppressions/downgrades to findings.json).
+# Findings that still block the pipeline
 blocking_findings contains finding if {
-  finding := input[_]
+  some i
+  finding := input[i]
   finding.severity in {"HIGH", "CRITICAL", "ERROR"}
 }
 
-########################################
+################################################################################
 # Waiver data from waivers.yaml
-########################################
+################################################################################
 
-# Safe default if waivers.yaml isn’t present or has no waivers.
+# Safe default if waivers.yaml isn’t present or has no waivers
 waiver_list := data.waivers.waivers if {
   data.waivers.waivers
 } else := [] if {
@@ -52,19 +52,24 @@ allowed_match_keys := {
   "vulnerability_id",
 }
 
-########################################
-# Helper: object has field?
-########################################
+################################################################################
+# Helpers
+################################################################################
 
 has_field(obj, key) if {
   _ := obj[key]
 }
 
-########################################
+# All keys of an object as a set
+object_keys(obj) := {k |
+  some v
+  v := obj[k]
+}
+
+################################################################################
 # Waiver errors (per waiver.id)
-########################################
-# waiver_errors[w_id][e] = each error map for that waiver
-########################################
+#   waiver_errors[w_id] is a set of error objects for that waiver
+################################################################################
 
 # 1) id must exist and be non-empty
 waiver_errors[w.id] contains {"code": "missing_id"} if {
@@ -107,9 +112,8 @@ waiver_errors[w.id] contains {"code": "missing_match"} if {
   w := waiver_list[_]
   has_field(w, "match")
   m := w.match
-  # No keys inside match
-  not some k
-  has_field(m, k)
+  keys := object_keys(m)
+  count(keys) == 0
 }
 
 # 5) match must not contain unknown keys
@@ -120,8 +124,8 @@ waiver_errors[w.id] contains {
   w := waiver_list[_]
   has_field(w, "match")
   m := w.match
-  keys := {k | has_field(m, k)}
-  bad := {k | k := keys[_]; not k in allowed_match_keys}
+  keys := object_keys(m)
+  bad := {k | k := keys[_]; not allowed_match_keys[k]}
   count(bad) > 0
 }
 
@@ -167,9 +171,9 @@ waiver_errors[w.id] contains {
   has_field(w, "target_severity")
 }
 
-########################################
+################################################################################
 # Helper: effective waiver action
-########################################
+################################################################################
 
 waiver_action(w) := action if {
   has_field(w, "action")
@@ -179,13 +183,14 @@ waiver_action(w) := action if {
   action := waiver_defaults.action
 }
 
-########################################
+################################################################################
 # Aggregated waiver validation results
-########################################
+################################################################################
 
 # List of invalid waivers with their errors
 invalid_waivers := [res |
-  w := waiver_list[_]
+  some idx
+  w := waiver_list[idx]
   errs := {e | waiver_errors[w.id][e]}
   count(errs) > 0
   res := {
@@ -199,13 +204,13 @@ waivers_invalid if {
   some _ in invalid_waivers
 }
 
-########################################
+################################################################################
 # Final allow + decision
-########################################
+################################################################################
 
 # Pipeline passes only if:
-#  - no blocking findings remain (after Python’s waivers applied)
-#  - no invalid waivers are present in waivers.yaml
+#  - no blocking findings in findings.json, AND
+#  - no invalid waivers in waivers.yaml
 allow if {
   count(blocking_findings) == 0
   not waivers_invalid
