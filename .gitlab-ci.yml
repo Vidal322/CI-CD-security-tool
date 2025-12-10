@@ -2,6 +2,7 @@ stages:
   - scan
   - normalize
   - policy
+  - report
 
 # Stage 1: Security Scans
 semgrep-sast:
@@ -97,3 +98,18 @@ policy-check:
   tags:
     - docker
   allow_failure: false
+
+# Stage 4: Notification 
+notify-mr:
+  stage: report 
+  image: python:3.11-slim
+  before_script:
+    - pip install requests
+  script:
+    - python notify_mr.py
+  needs:
+    - job: policy-check
+      artifacts: true
+  rules:
+    - if: $CI_MERGE_REQUEST_IID
+      when: always              
