@@ -80,8 +80,8 @@ policy-check:
     - wget -q https://github.com/open-policy-agent/opa/releases/latest/download/opa_linux_amd64_static -O /usr/local/bin/opa
     - chmod +x /usr/local/bin/opa
   script:
-    - opa eval --data policy/ci.rego --input findings.json "data.ci.decision" --format pretty | tee opa-decision.json
-    - opa eval --data policy/ci.rego --input findings.json "data.ci.allow" | grep -q "true" || exit 1
+    - opa eval --data policy/ci.rego --data waivers.yaml --input findings.json "data.ci.decision" --format pretty | tee opa-decision.json
+    - opa eval --data policy/ci.rego --data waivers.yaml --input findings.json "data.ci.allow" | grep -q "true" || exit 1
   
   artifacts:
     paths:
