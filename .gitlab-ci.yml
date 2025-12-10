@@ -111,5 +111,10 @@ notify-mr:
     - job: policy-check
       artifacts: true
   rules:
-    - if: $CI_MERGE_REQUEST_IID
-      when: always              
+    - if: '$CI_MERGE_REQUEST_IID'
+      when: always
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always
+    - when: never
+  tags:
+    - docker  
