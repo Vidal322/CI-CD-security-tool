@@ -1,7 +1,6 @@
 package ci
 
 import rego.v1
-import future.time
 
 ########################################
 # Core blocking logic
@@ -139,8 +138,8 @@ waiver_errors[w.id] contains {
 } if {
   w := waiver_list[_]
   has_field(w, "expires_at")
-  exp := future_time.parse_rfc3339_ns(w.expires_at)
-  now := future_time.now_ns()
+  exp := time.parse_rfc3339_ns(w.expires_at)
+  now := time.now_ns()
   now > exp
 }
 
