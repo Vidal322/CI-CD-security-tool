@@ -62,8 +62,7 @@ has_field(obj, key) if {
 
 # All keys of an object as a set
 object_keys(obj) := {k |
-  some v
-  v := obj[k]
+  obj[k] = _
 }
 
 ################################################################################
