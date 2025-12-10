@@ -36,7 +36,6 @@ def create_user():
     }
     
     users.insert_one(new_user)
-    os.system(data["username"])
     print("New user:", new_user)
 
     return jsonify({"message": "User created"}), 201
