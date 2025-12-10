@@ -70,7 +70,7 @@ normalize-findings:
     - docker
 
 
-# Stage 3: Policy evaluation with OPA (THIS is where blocking happens)
+# Stage 3: Policy evaluation with OPA
 policy-check:
   stage: policy
   image: alpine:latest
@@ -79,8 +79,15 @@ policy-check:
     - wget -q https://github.com/open-policy-agent/opa/releases/latest/download/opa_linux_amd64_static -O /usr/local/bin/opa
     - chmod +x /usr/local/bin/opa
   script:
-    - opa eval --data policy/ci.rego --input findings.json "data.ci.decision" --format pretty
+    - opa eval --data policy/ci.rego --input findings.json "data.ci.decision" --format pretty | tee opa-decision.json
     - opa eval --data policy/ci.rego --input findings.json "data.ci.allow" | grep -q "true" || exit 1
+  
+  artifacts:
+    paths:
+      - opa-decision.json
+    when: always    
+    expire_in: 1 week
+  
   needs:
     - job: normalize-findings
       artifacts: true
@@ -89,4 +96,4 @@ policy-check:
     - main
   tags:
     - docker
-  allow_failure: false  # This WILL block merge if policy denies
+  allow_failure: false
