@@ -100,21 +100,48 @@ policy-check:
   allow_failure: false
 
 # Stage 4: Notification 
-notify-mr:
-  stage: report 
-  image: python:3.11-slim
+# Stage 4: Post results to MR
+post-results:
+  stage: report
+  image: alpine:latest
   before_script:
-    - pip install requests
+    # 'jq' é útil se você for parsear JSON, mas não estritamente necessário para este caso simples de 'raw'
+    - apk add --no-cache curl opa  # Adicionando 'opa' para o eval no shell
   script:
-    - python notify_mr.py
+    - |
+      if [ -n "$CI_MERGE_REQUEST_IID" ]; then
+        echo "Posting policy decision to Merge Request..."
+        
+        # 1. Obtém o resultado da política. OPA já deve estar disponível (ou adicione 'opa' no apk add)
+        # Atenção: 'findings.json' precisa estar no diretório de trabalho devido ao 'needs: artifacts: true'
+        # O resultado 'raw' será 'true' ou 'false'
+        BLOCKED=$(opa eval --data policy/ci.rego --data waivers.yaml --input findings.json "data.ci.allow" --format raw)
+        
+        # 2. Constrói a mensagem
+        if [ "$BLOCKED" = "true" ]; then
+            MESSAGE=":white_check_mark: Policy Check Passed. Merge Allowed."
+        else
+            # Você pode fazer uma consulta mais complexa para pegar a descrição do erro aqui,
+            # mas por simplicidade, vamos usar uma mensagem de falha.
+            MESSAGE=":x: **Policy Check Failed.** Merge **Blocked**."
+        fi
+        
+        # 3. Escapa caracteres (principalmente se a mensagem for longa e incluir novas linhas)
+        # O GitLab prefere que o 'body' seja URL-encoded (o curl faz isso com --data-urlencode),
+        # mas para payloads simples, --data funciona, desde que a mensagem seja formatada corretamente.
+        POST_BODY="body=## Segurança e Conformidade \n\n${MESSAGE}\n\n[Ver Detalhes do Policy Check (Job ${CI_JOB_NAME})](https://gitlab.com/$CI_PROJECT_PATH/-/jobs/$CI_JOB_ID/artifacts/browse)"
+        
+        # 4. Posta na MR usando CI_JOB_TOKEN (a solução para o 401)
+        curl --request POST \
+          --header "PRIVATE-TOKEN: $CI_JOB_TOKEN" \
+          --data-urlencode "$POST_BODY" \
+          "$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests/$CI_MERGE_REQUEST_IID/notes"
+      fi
   needs:
     - job: policy-check
       artifacts: true
   rules:
-    - if: '$CI_MERGE_REQUEST_IID'
-      when: always
-    - if: '$CI_COMMIT_BRANCH == "main"'
-      when: always
-    - when: never
+    - if: '$CI_MERGE_REQUEST_IID' # Apenas roda em Merge Requests
   tags:
-    - docker  
+    - docker
+  allow_failure: true # Comentar não deve bloquear a pipeline
