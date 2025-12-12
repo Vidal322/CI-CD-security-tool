@@ -33,7 +33,7 @@ trivy-fs:
   script:
     - trivy --version
     # Run scan and save JSON (remove --exit-code 1 to not fail on findings)
-    - trivy fs --format json -o trivy-report.json --severity HIGH,CRITICAL --no-progress . || echo "Trivy completed with findings"
+    - trivy fs --format json -o trivy-report.json --no-progress . || echo "Trivy completed with findings"
   artifacts:
     paths:
       - trivy-report.json
