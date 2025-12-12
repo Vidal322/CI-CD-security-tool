@@ -8,11 +8,13 @@ stages:
 semgrep-sast:
   stage: scan
   image:
-    name: returntocorp/semgrep:latest
+    name: semgrep/semgrep-agent:latest
     entrypoint: [""]
   script:
     - semgrep --version
+    - semgrep scan --config p/security-audit --dry-run
     - semgrep scan --config p/python --config p/flask --config p/security-audit --config p/owasp-top-ten --config p/secrets --config .semgrep.yaml --json -o semgrep-report.json . || echo "Semgrep completed with findings"
+
 
   artifacts:
     paths:

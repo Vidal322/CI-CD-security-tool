@@ -1,5 +1,6 @@
 semgrep:
-	docker run --rm -v $(CURDIR):/src returntocorp/semgrep semgrep scan --config=.semgrep.yaml --error /src
+	docker run --rm -v $(CURDIR):/src semgrep/semgrep-agent semgrep scan --config=.semgrep.yaml --error /src
+
 
 trivy:
 	docker pull aquasec/trivy
