@@ -8,12 +8,11 @@ stages:
 semgrep-sast:
   stage: scan
   image:
-    name: returntocorp/semgrep:latest
+    name: returntocorp/semgrep:v1.150.0
     entrypoint: [""]
   script:
     - semgrep --version
     - semgrep scan --config p/semgrep-best-practices --config p/owasp-top-ten --config p/secrets --config p/security-audit --config p/cwe-top-25 --config p/python --config p/python-flask --config p/logging --config .semgrep.yaml --json -o semgrep-report.json .
-
   artifacts:
     paths:
       - semgrep-report.json
