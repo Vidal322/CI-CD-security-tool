@@ -8,7 +8,7 @@ stages:
 semgrep-sast:
   stage: scan
   image:
-    name: returntocorp/semgrep:v1.150.0
+    name: returntocorp/semgrep:latest
     entrypoint: [""]
   script:
     - semgrep --version
