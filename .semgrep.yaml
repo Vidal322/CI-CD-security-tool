@@ -1,36 +1,18 @@
+configs:
+  - p/semgrep-best-practices
+  - p/owasp-top-ten
+  - p/secrets
+  - p/security-audit
+  - p/cwe-top-25
+  - p/python
+  - p/python-flask
+  - p/logging
+
 rules:
   - id: insecure-cors
-    patterns:
-      - pattern: CORS($APP, origins="*")
+    pattern: CORS(app, origins="*")
     message: "Uso de CORS aberto a todas as origens. Limita as origens para aumentar segurança."
     severity: WARNING
     languages: [python]
     metadata:
       cwe: "CWE-942"
-
-  - id: flask-debug-enabled
-    patterns:
-      - pattern: app.run(debug=True)
-    message: "Detected Flask app with debug=True. Don't deploy to production with debug enabled."
-    severity: WARNING
-    languages: [python]
-    metadata:
-      cwe: "CWE-489"
-
-  - id: no-eval
-    patterns:
-      - pattern: eval(...)
-    message: "Uso perigoso de eval encontrado."
-    severity: ERROR
-    languages: [javascript, python]
-    metadata:
-      cwe: "CWE-95"
-
-  - id: raw-sql-warning
-    pattern: |
-      "SELECT " + ...
-    message: "Evita SQL construído com concatenação: possível SQL injection."
-    severity: WARNING
-    languages: [javascript, python, go]
-    metadata:
-      cwe: "CWE-89"

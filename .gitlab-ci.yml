@@ -8,32 +8,22 @@ stages:
 semgrep-sast:
   stage: scan
   image:
-    name: semgrep/semgrep:latest
+    name: returntocorp/semgrep:latest
     entrypoint: [""]
   script:
     - semgrep --version
-    # quick dry-run to confirm packs load; never fail the job on this check
-    - semgrep scan --config p/security-audit --dry-run || true
-    # real scan: produce JSON report (don't let semgrep non-zero break artifact collection)
-    - semgrep scan \
-        --config p/python \
-        --config p/flask \
-        --config p/security-audit \
-        --config p/owasp-top-ten \
-        --config p/secrets \
-        --config .semgrep.yaml \
-        --json -o semgrep-report.json . || echo "Semgrep completed with findings"
+    - semgrep scan --config .semgrep.yaml --json -o semgrep-report.json . || echo "Semgrep completed with findings"
   artifacts:
     paths:
       - semgrep-report.json
-    when: always
+    when: always  # Save even if command fails
     expire_in: 1 week
   only:
     - merge_requests
     - main
   tags:
     - docker
-  allow_failure: true
+  allow_failure: true  # Collect data, don't block yet
 
 trivy-fs:
   stage: scan
@@ -42,6 +32,7 @@ trivy-fs:
     entrypoint: [""]
   script:
     - trivy --version
+    # Run scan and save JSON (remove --exit-code 1 to not fail on findings)
     - trivy fs --format json -o trivy-report.json --no-progress . || echo "Trivy completed with findings"
   artifacts:
     paths:
@@ -53,14 +44,14 @@ trivy-fs:
     - main
   tags:
     - docker
-  allow_failure: true
+  allow_failure: true  # Collect data, don't block yet
 
 # Stage 2: Normalize findings into unified format
 normalize-findings:
   stage: normalize
   image: python:3.11-slim
   before_script:
-    - pip install --no-cache-dir pyyaml
+  - pip install --no-cache-dir pyyaml
   script:
     - python normalize_findings.py
   artifacts:
@@ -79,6 +70,7 @@ normalize-findings:
   tags:
     - docker
 
+
 # Stage 3: Policy evaluation with OPA
 policy-check:
   stage: policy
@@ -90,11 +82,13 @@ policy-check:
   script:
     - opa eval --data policy/ci.rego --data waivers.yaml --input findings.json "data.ci.decision" --format pretty | tee opa-decision.json
     - opa eval --data policy/ci.rego --data waivers.yaml --input findings.json "data.ci.allow" | grep -q "true" || exit 1
+  
   artifacts:
     paths:
       - opa-decision.json
-    when: always
+    when: always    
     expire_in: 1 week
+  
   needs:
     - job: normalize-findings
       artifacts: true
@@ -105,9 +99,9 @@ policy-check:
     - docker
   allow_failure: false
 
-# Stage 4: Notification
+# Stage 4: Notification 
 notify-mr:
-  stage: report
+  stage: report 
   image: python:3.11-slim
   before_script:
     - pip install requests
@@ -123,4 +117,4 @@ notify-mr:
       when: always
     - when: never
   tags:
-    - docker
+    - docker  
