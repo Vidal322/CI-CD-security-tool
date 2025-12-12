@@ -26,7 +26,7 @@ def generate_markdown(data):
     return md
 
 def post_comment(message):
-    print("____________CHAVE_________"+GITLAB_TOKEN)
+    print(f"____________CHAVE_________{GITLAB_TOKEN}")
     if not MR_IID:
         print("Not a Merge Request, skipping comment.")
         return
