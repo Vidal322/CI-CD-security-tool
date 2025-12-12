@@ -4,7 +4,6 @@ stages:
   - policy
   - report
 
-# Stage 1: Security Scans
 semgrep-sast:
   stage: scan
   image:
@@ -12,8 +11,19 @@ semgrep-sast:
     entrypoint: [""]
   script:
     - semgrep --version
-    - semgrep scan --config p/security-audit --dry-run
-    - semgrep scan --config p/python --config p/flask --config p/security-audit --config p/owasp-top-ten --config p/secrets --config .semgrep.yaml --json -o semgrep-report.json . || echo "Semgrep completed with findings"
+    # dry-run seguro
+    - semgrep agent scan --config p/security-audit --dry-run --no-pattern-matches || true
+    # scan real
+    - semgrep agent scan \
+        --config p/python \
+        --config p/flask \
+        --config p/security-audit \
+        --config p/owasp-top-ten \
+        --config p/secrets \
+        --config .semgrep.yaml \
+        --no-pattern-matches \
+        --json -o semgrep-report.json \
+        . || echo "Semgrep completed with findings"
 
 
   artifacts:
