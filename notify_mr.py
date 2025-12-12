@@ -5,7 +5,7 @@ import requests
 # Configurações obtidas das variáveis de ambiente do GitLab CI
 PROJECT_ID = os.getenv('CI_PROJECT_ID')
 MR_IID = os.getenv('CI_MERGE_REQUEST_IID')
-GITLAB_TOKEN = os.getenv('CI_JOB_TOKEN')
+GITLAB_TOKEN = os.getenv('GITLAB_CI_TOKEN')
 OPA_FILE = 'opa-decision.json'
 
 def generate_markdown(data):
