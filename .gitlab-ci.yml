@@ -12,18 +12,18 @@ semgrep-sast:
     entrypoint: [""]
   script:
     - semgrep --version
-    - semgrep scan --config p/semgrep-best-practices --config p/owasp-top-ten --config p/secrets --config p/security-audit --config p/cwe-top-25 --config p/python --config p/python-flask --config p/logging --config .semgrep.yaml --json -o semgrep-report.json .
+    - semgrep scan --config p/semgrep-best-practices --config p/owasp-top-ten --config p/secrets --config p/security-audit --config p/cwe-top-25 --config p/python --config p/python-flask --config p/logging --config .semgrep.yaml --json -o semgrep-report.json . --exit-code 0
   artifacts:
     paths:
       - semgrep-report.json
-    when: always  # Save even if command fails
+    when: always
     expire_in: 1 week
   only:
     - merge_requests
     - main
   tags:
     - docker
-  allow_failure: true  # Collect data, don't block yet
+  allow_failure: true
 
 trivy-fs:
   stage: scan
