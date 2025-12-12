@@ -1,9 +1,22 @@
-configs:
-  - p/semgrep-best-practices
-  - p/owasp-top-ten
-  - p/secrets
-
 rules:
+  - id: insecure-cors
+    patterns:
+      - pattern: CORS($APP, origins="*")
+    message: "Uso de CORS aberto a todas as origens. Limita as origens para aumentar segurança."
+    severity: WARNING
+    languages: [python]
+    metadata:
+      cwe: "CWE-942"
+
+  - id: flask-debug-enabled
+    patterns:
+      - pattern: app.run(debug=True)
+    message: "Detected Flask app with debug=True. Don't deploy to production with debug enabled."
+    severity: WARNING
+    languages: [python]
+    metadata:
+      cwe: "CWE-489"
+
   - id: no-eval
     patterns:
       - pattern: eval(...)
@@ -11,7 +24,7 @@ rules:
     severity: ERROR
     languages: [javascript, python]
     metadata:
-      cwe: "CWE-95" # Improper Neutralization for Eval Injection
+      cwe: "CWE-95"
 
   - id: raw-sql-warning
     pattern: |
@@ -20,13 +33,4 @@ rules:
     severity: WARNING
     languages: [javascript, python, go]
     metadata:
-      cwe: "CWE-89" # SQL Injection
-
-  - id: insecure-cors
-    pattern: |
-      CORS(app, origins="*")
-    message: "Uso de CORS aberto a todas as origens. Limita as origens para aumentar segurança."
-    severity: WARNING
-    languages: [python]
-    metadata:
-      cwe: "CWE-942" # Overly Permissive CORS Policy
+      cwe: "CWE-89"
