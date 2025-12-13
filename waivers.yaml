@@ -21,8 +21,7 @@ waivers:
     match:
       tool: "semgrep"
       rule: "no-eval"
-    action: "downgrade"
-    expires_at: "2025-12-25T23:59:59Z"
-    target_severity: "WARNING"
     action: "suppress"
+    expires_at: "2025-12-25T23:59:59Z"
+    
 
