@@ -32,6 +32,7 @@ def post_comment(message):
         return
 
     url = f"https://gitlab.com/api/v4/projects/{PROJECT_ID}/merge_requests/{MR_IID}/notes"
+    print(f"____________URL_________{url}")
     headers = {"PRIVATE-TOKEN": GITLAB_TOKEN}
     payload = {"body": message}
     
