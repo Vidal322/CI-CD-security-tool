@@ -2,10 +2,11 @@ import os
 import json
 import requests
 
-# Configurações obtidas das variáveis de ambiente do GitLab CI
 PROJECT_ID = os.getenv('CI_PROJECT_ID')
 MR_IID = os.getenv('CI_MERGE_REQUEST_IID')
+GITLAB_API_URL_BASE = os.getenv('CI_API_V4_URL') 
 GITLAB_TOKEN = os.getenv('GITLAB_CI_TOKEN')
+
 OPA_FILE = 'opa-decision.json'
 
 def generate_markdown(data):
@@ -26,21 +27,27 @@ def generate_markdown(data):
     return md
 
 def post_comment(message):
-    print(f"____________CHAVE_________{GITLAB_TOKEN}")
+    
     if not MR_IID:
         print("Not a Merge Request, skipping comment.")
         return
+    
+    if not GITLAB_TOKEN:
+        print("Error: GITLAB_CI_TOKEN environment variable not set.")
+        return
 
-    url = f"https://gitlab.com/api/v4/projects/{PROJECT_ID}/merge_requests/{MR_IID}/notes"
-    print(f"____________URL_________{url}")
+    url = f"{GITLAB_API_URL_BASE}/projects/{PROJECT_ID}/merge_requests/{MR_IID}/notes"
+
     headers = {"PRIVATE-TOKEN": GITLAB_TOKEN}
     payload = {"body": message}
+
+    print(f"Sending POST request to API...")
     
     response = requests.post(url, headers=headers, json=payload)
     if response.status_code == 201:
         print("Comment posted successfully!")
     else:
-        print(f"Failed to post comment: {response.text}")
+        print(f"Failed to post comment. Status code: {response.status_code}. Response: {response.text}")
 
 if __name__ == "__main__":
     if os.path.exists(OPA_FILE):
