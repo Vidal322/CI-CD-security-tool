@@ -67,13 +67,7 @@ def waiver_is_expired(waiver):
 
 def apply_waivers(findings, waiver_file="waivers.yaml"):
     """
-    Applies waivers to normalized findings.
-
-    Actions:
-      - suppress  -> removes the finding
-      - downgrade -> changes severity
-
-    Returns filtered list.
+    Applies waivers AND enforces upgrades.
     """
     cfg = load_waivers(waiver_file)
 
@@ -83,9 +77,21 @@ def apply_waivers(findings, waiver_file="waivers.yaml"):
     default_action = defaults.get("action", "suppress")
     default_target_sev = defaults.get("target_severity")
 
+    ALWAYS_HIGH_RULES = [
+        "trailofbits.generic.mongodb-insecure-transport.mongodb-insecure-transport",
+        "python.flask.security.audit.debug-enabled.debug-enabled"
+    ]
+
     output = []
 
     for f in findings:
+        check_id = f.get("check_id")
+        
+        if check_id in ALWAYS_HIGH_RULES:
+            f["severity"] = "HIGH"
+            output.append(f) 
+            continue 
+
         suppressed = False
 
         for w in waivers:
@@ -105,12 +111,6 @@ def apply_waivers(findings, waiver_file="waivers.yaml"):
 
             elif action == "downgrade":
                 target = w.get("target_severity", default_target_sev)
-                if target and "severity" in f:
-                    f["severity"] = target
-                break
-
-            elif action == "upgrade":
-                target = w.get("target_severity", "HIGH")
                 if target and "severity" in f:
                     f["severity"] = target
                 break
