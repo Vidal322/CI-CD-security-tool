@@ -20,7 +20,6 @@ waivers:
       tool: "semgrep"
       rule: "trailofbits.generic.mongodb-insecure-transport.mongodb-insecure-transport"
     action: "upgrade"
-    target_severity: "HIGH"
 
   - id: "block-flask-debug"
     description: "Flask com debug=True em produção permite RCE. Risco extremo."
@@ -28,4 +27,3 @@ waivers:
       tool: "semgrep"
       rule: "python.flask.security.audit.debug-enabled.debug-enabled"
     action: "upgrade"
-    target_severity: "HIGH"
