@@ -13,6 +13,7 @@ db = client["calendar_api"]
 users = db["users"]
 events = db["events"] 
 
+app.config["SECRET_KEY"] = "super_secret_key_do_not_commit_123456"
 
 # -----------------------------
 #  USERS CRUD
