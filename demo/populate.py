@@ -1,7 +1,18 @@
 import json
 from pymongo import MongoClient
 
-client = MongoClient("mongodb://localhost:27017/")
+client = {
+    "calendar_api": {
+        "users": {
+            "username": "admin",
+            "password": "admin"
+        },
+        "events": {
+            "title": "Sample Event",
+            "date": "2024-12-31",
+        }
+    }
+}
 db = client["calendar_api"]
 
 users = db["users"]

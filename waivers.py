@@ -109,6 +109,12 @@ def apply_waivers(findings, waiver_file="waivers.yaml"):
                     f["severity"] = target
                 break
 
+            elif action == "upgrade":
+                target = w.get("target_severity", "HIGH")
+                if target and "severity" in f:
+                    f["severity"] = target
+                break
+
         if not suppressed:
             output.append(f)
 

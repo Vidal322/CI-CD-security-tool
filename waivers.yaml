@@ -14,4 +14,18 @@ waivers:
     action: "suppress"
     expires_at: "2025-12-25T23:59:59Z"
     
+  - id: "enforce-mongo-tls"
+    description: "Conexões MongoDB sem TLS expõem dados. Elevar para HIGH para bloquear deploy."
+    match:
+      tool: "semgrep"
+      rule: "trailofbits.generic.mongodb-insecure-transport.mongodb-insecure-transport"
+    action: "upgrade"
+    target_severity: "HIGH"
 
+  - id: "block-flask-debug"
+    description: "Flask com debug=True em produção permite RCE. Risco extremo."
+    match:
+      tool: "semgrep"
+      rule: "python.flask.security.audit.debug-enabled.debug-enabled"
+    action: "upgrade"
+    target_severity: "HIGH"

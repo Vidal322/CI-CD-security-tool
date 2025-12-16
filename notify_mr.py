@@ -20,8 +20,12 @@ def generate_markdown(data):
     md += "|----------|------|----|-------------|\n"
     
     for v in data.get('violations', []):
-        desc = v.get('description', 'N/A')[:100].replace('\n', ' ') + "..."
-        md += f"| **{v.get('severity')}** | {v.get('tool')} | {v.get('vulnerability_id', 'Rule')} | {desc} |\n"
+        if v.get('tool') == 'trivy':
+            desc = v.get('description', 'N/A')[:100].replace('\n', ' ') + "..."
+            md += f"| **{v.get('severity')}** | {v.get('tool')} | {v.get('vulnerability_id', 'Rule')} | {desc} |\n"
+        else:
+            desc = v.get('message', 'N/A')[:100].replace('\n', ' ') + "..."
+            md += f"| **{v.get('severity')}** | {v.get('tool')} | {v.get('cwe', 'Rule')} | {desc} |\n"
     
     md += "\nCheck the Job Artifacts for full details."
     return md
