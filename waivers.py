@@ -85,7 +85,6 @@ def apply_waivers(findings, waiver_file="waivers.yaml"):
     output = []
 
     for f in findings:
-        print("Processing finding:", f)
         check_id = f.get("rule")
         
         if check_id in ALWAYS_HIGH_RULES:

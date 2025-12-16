@@ -7,7 +7,18 @@ import os
 app = Flask(__name__)
 #CORS(app, origins="*")
 
-client = MongoClient("mongodb://localhost:27017/")
+client = {
+    "calendar_api": {
+        "users": {
+            "username": "admin",
+            "password": "admin"
+        },
+        "events": {
+            "title": "Sample Event",
+            "date": "2024-12-31",
+        }
+    }
+}
 db = client["calendar_api"]
 
 users = db["users"]
@@ -114,4 +125,4 @@ def delete_event(id):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
