@@ -5,9 +5,10 @@ from bson.objectid import ObjectId
 import os
 
 app = Flask(__name__)
-CORS(app, origins="*")
+#CORS(app, origins="*")
 
-client = MongoClient("mongodb://localhost:27017/")
+uri = "mongodb://localhost:27017/"
+client = MongoClient(uri)
 db = client["calendar_api"]
 
 users = db["users"]
@@ -114,4 +115,4 @@ def delete_event(id):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
