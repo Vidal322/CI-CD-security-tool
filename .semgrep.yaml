@@ -12,7 +12,7 @@ rules:
   - id: insecure-cors
     pattern: CORS(app, origins="*")
     message: "Uso de CORS aberto a todas as origens. Limita as origens para aumentar segurança."
-    severity: WARNING
+    severity: HIGH
     languages: [python]
     metadata:
       cwe: "CWE-942"

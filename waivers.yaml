@@ -13,7 +13,6 @@ waivers:
       rule: "insecure-cors"  
       file: "demo/api.py"   
     action: "downgrade"
-    target_severity: "LOW"
     expires_at: "2026-01-31T23:59:59Z"
 
   - id: "semgrep-no-eval-anywhere"
