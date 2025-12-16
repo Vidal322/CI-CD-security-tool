@@ -1,3 +1,13 @@
+configs:
+  - p/semgrep-best-practices
+  - p/owasp-top-ten
+  - p/secrets
+  - p/security-audit
+  - p/cwe-top-25
+  - p/python
+  - p/python-flask
+  - p/logging
+
 rules:
   - id: insecure-cors
     pattern: CORS(app, origins="*")
