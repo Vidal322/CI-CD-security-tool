@@ -2,7 +2,7 @@
 
 After concluding the pipeline, we built some case scenarios to test and evaluate the performance of our pipeline. The code for the different cases is provided at the end of the document.
 
-### Case 1 (Re-evaluation)
+### Case 1 
 
 The analysis of the vulnerabilities provided by Semgrep and Trivy is listed in the following table.
 
