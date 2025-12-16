@@ -7,18 +7,7 @@ import os
 app = Flask(__name__)
 #CORS(app, origins="*")
 
-client = {
-    "calendar_api": {
-        "users": {
-            "username": "admin",
-            "password": "admin"
-        },
-        "events": {
-            "title": "Sample Event",
-            "date": "2024-12-31",
-        }
-    }
-}
+client = MongoClient("mongodb://localhost:27017/")
 db = client["calendar_api"]
 
 users = db["users"]

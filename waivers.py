@@ -78,15 +78,15 @@ def apply_waivers(findings, waiver_file="waivers.yaml"):
     default_target_sev = defaults.get("target_severity")
 
     ALWAYS_HIGH_RULES = [
-        "trailofbits.generic.mongodb-insecure-transport.mongodb-insecure-transport",
-        "python.flask.security.audit.debug-enabled.debug-enabled"
+        "CWE-79",
+        "CWE-489"
     ]
 
     output = []
 
     for f in findings:
         print("Processing finding:", f)
-        check_id = f.get("check_id")
+        check_id = f.get("cwe")
         
         if check_id in ALWAYS_HIGH_RULES:
             f["severity"] = "HIGH"
