@@ -1,18 +1,8 @@
-configs:
-  - p/semgrep-best-practices
-  - p/owasp-top-ten
-  - p/secrets
-  - p/security-audit
-  - p/cwe-top-25
-  - p/python
-  - p/python-flask
-  - p/logging
-
 rules:
   - id: insecure-cors
     pattern: CORS(app, origins="*")
     message: "Uso de CORS aberto a todas as origens. Limita as origens para aumentar segurança."
-    severity: WARNING
+    severity: HIGH
     languages: [python]
     metadata:
       cwe: "CWE-942"

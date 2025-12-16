@@ -12,7 +12,10 @@ semgrep-sast:
     entrypoint: [""]
   script:
     - semgrep --version
-    - semgrep scan --config r/all --config r/owasp-top-ten --config r/python.lang.security.injection --config r/python.lang.security.crypto --config .semgrep.yaml --json -o semgrep-report.json demo || true
+    - semgrep scan --config r/all --config p/semgrep-best-practices --config p/secrets \
+      --config r/owasp-top-ten --config p/cwe-top-25 --config p/python --config p/python-flask \
+      --config r/python.lang.security.injection --config r/python.lang.security.crypto --config .semgrep.yaml \
+      --json -o semgrep-report.json demo || true
   artifacts:
     paths:
       - semgrep-report.json

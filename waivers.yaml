@@ -6,16 +6,6 @@ defaults:
   target_severity: LOW        # used when action == downgrade
 
 waivers:
-  - id: "semgrep-insecure-cors-demo"
-    description: "É NATAL a app está segura!! Intentional open CORS in demo/api.py for lab."
-    match:
-      tool: "semgrep"
-      rule: "insecure-cors"  
-      file: "demo/api.py"   
-    action: "downgrade"
-    target_severity: "LOW"
-    expires_at: "2026-01-31T23:59:59Z"
-
   - id: "semgrep-no-eval-anywhere"
     description: "Temporarily accept no-eval findings project-wide."
     match:
