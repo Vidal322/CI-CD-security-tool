@@ -19,9 +19,14 @@ def generate_markdown(data):
     md += "| Severity | Tool | ID | Description |\n"
     md += "|----------|------|----|-------------|\n"
     
-    for v in data.get('violations', []):
-        desc = v.get('description', 'N/A')[:100].replace('\n', ' ') + "..."
-        md += f"| **{v.get('severity')}** | {v.get('tool')} | {v.get('vulnerability_id', 'Rule')} | {desc} |\n"
+    for v in data["violations"]:
+        md += (
+            f"| **{v['severity']}** "
+            f"| {v['tool']} "
+            f"| {v['id']} "
+            f"| {v['message'][:100]} |\n"
+        )
+
     
     md += "\nCheck the Job Artifacts for full details."
     return md
