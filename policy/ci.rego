@@ -9,11 +9,26 @@ import rego.v1
 default allow := false
 
 # Findings that still block the pipeline
-blocking_findings contains finding if {
+blocking_findings contains v if {
   some i
-  finding := input[i]
-  finding.severity in {"HIGH", "CRITICAL", "ERROR"}
+  f := input[i]
+  f.severity in {"HIGH", "CRITICAL", "ERROR"}
+
+  v := {
+    "tool": f.tool,
+    "severity": f.severity,
+    "id": f.vulnerability_id
+        else f.rule
+        else f.check_id
+        else "unknown",
+    "message": f.description
+        else f.message
+        else "No description",
+    "file": f.file,
+    "target": f.target,
+  }
 }
+
 
 ################################################################################
 # Waiver data from waivers.yaml
