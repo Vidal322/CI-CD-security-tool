@@ -34,6 +34,11 @@ def create_user():
         "username": data["username"],
         "password": data["password"] 
     }
+
+
+    # 2) Logging sensitive data (insecure)
+    print("Creating user:", new_user)  
+
     
     users.insert_one(new_user)
     print("New user:", new_user)
