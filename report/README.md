@@ -37,7 +37,7 @@ The note includes the number of detected vulnerabilities that prevent the pipeli
 
 After concluding the pipeline, we built some case scenarios to test and evaluate the performance of our pipeline. The code for the different cases is provided at the end of the document.
 
-### Case 1 
+### Case 1 - Insecure Static Analysis Configuration
 
 The analysis of the vulnerabilities provided by Semgrep and Trivy is listed in the following table.
 
@@ -82,7 +82,7 @@ This result means that we obtained for this case:
 
 We can conclude that in this scenario, the tools were highly precise because the code contained exactly the bad practices they search for (Debug=True, Hardcoded Keys, Insecure CORS). However, they still missed the logic errors (Mock DB crash) and the specific way credentials were leaked in logs and the dictionary.
 
-### Case 2
+### Case 2 - Hardcoded Credentials Exposure
 
 The analysis of the vulnerabilities provided by Semgrep and Trivy is listed in the following table.
 
@@ -122,7 +122,7 @@ This result means that we obtained for this case:
 
 We can conclude that while the tools produced zero false alarms (high precision), they still missed significant logic and architectural flaws (authentication and logging), maintaining a recall of roughly 73%.
 
-### Case 3
+### Case 3 - Insecure Data Transmission
 
 The analysis of the vulnerabilities provided by Semgrep and Trivy is listed in the following table.
 
@@ -167,7 +167,7 @@ This result means that we obtained for this case:
 
 We can conclude that the introduction of the requests library with insecure parameters (verify=False) was correctly identified by Semgrep, significantly increasing the True Positive count. The tools performed very well in this iteration, although architectural flaws (Authentication, Logging) still require manual review.
 
-### Case 4
+### Case 4 - Command Injection Vulnerability
 
 The analysis of the vulnerabilities provided by Semgrep and Trivy is listed in the following table.
 
@@ -213,7 +213,7 @@ This result means that we obtained for this case:
 
 We can conclude that the tools successfully identified the high-severity **Command Injection** vulnerability (subprocess with shell=True) and the insecure configuration (CORS and Debug), achieving high precision. However, the recurring architectural issues (Logging and Logic) remain undetected by static analysis.
 
-### Case 5
+### Case 5 - Use of Weak Cryptographic Hash (MD5)
 
 The analysis of the vulnerabilities provided by Semgrep and Trivy is listed in the following table.
 
