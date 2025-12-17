@@ -1,3 +1,38 @@
+# CI/CD Security Gatekeeper
+
+The main focus of this work is to create a GitLab pipeline that enforces secure coding practices by automatically running security analysis tools on every Merge Request.
+
+To address this problem, we created the following pipeline.
+
+![Pipeline](./images/pipeline.png)
+
+## Stage 1 – Scan
+
+The first stage has as its main function the **detection of vulnerabilities**. In this stage, two tools are executed:
+
+- **Semgrep**: A SAST (Static Application Security Testing) tool that **analyzes source code** for vulnerability patterns using predefined security rule packages. We used several packages that include well-known patterns such as *all*, *python.lang.security.injection*, and *python.lang.security.crypto*. We also implemented some custom rules, which are defined in the *.semgrep.yaml* file. We avoided defining too many custom rules, since the main objective was to create a tool that is as generic as possible.
+
+- **Trivy**: An SCA (Software Composition Analysis) tool that scans for known vulnerabilities **in project dependencies** and identifies security **misconfigurations**.
+
+## Stage 2 – Normalize
+
+After running the tools, two different reports are generated, each with a different format.
+
+The main goal of this stage is to collect findings from Semgrep and Trivy, normalize them into a **single report (JSON format)**, and prepare them for subsequent triage and analysis.
+
+## Stage 3 – Policy Check
+
+In this stage, **Open Policy Agent (OPA)** acts as a security gate, **blocking** code changes that contain Error, Critical, or High severity vulnerabilities.
+
+**Waivers** are used to manage exceptions by **suppressing** or **downgrading/upgrading** specific findings. In the final version of the project, waivers were applied only to suppress or upgrade severities, as these were the cases we considered to make the most sense.
+
+## Stage 4 – Report
+
+To help users understand the vulnerabilities present in the code and why the pipeline failed, security scan results are automatically posted as a note on the Merge Request.
+
+The note includes the number of detected vulnerabilities that prevent the pipeline from passing, as well as a summary table containing **Severity, Tool, ID, and Description**. If the pipeline passes, a message is also shown indicating that no vulnerabilities were detected.
+
+
 # Vulnerability Study
 
 After concluding the pipeline, we built some case scenarios to test and evaluate the performance of our pipeline. The code for the different cases is provided at the end of the document.
