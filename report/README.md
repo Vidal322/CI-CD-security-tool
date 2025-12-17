@@ -30,7 +30,7 @@ In this stage, **Open Policy Agent (OPA)** acts as a security gate, **blocking**
 
 To help users understand the vulnerabilities present in the code and why the pipeline failed, security scan results are automatically posted as a note on the Merge Request.
 
-The note includes the number of detected vulnerabilities that prevent the pipeline from passing, as well as a summary table containing **Severity, Tool, ID, and Description**. If the pipeline passes, a message is also shown indicating that no vulnerabilities were detected.
+The note includes the **number of detected vulnerabilities** that prevent the pipeline from passing, as well as a summary table containing **Severity, Tool, ID, and Description**. If the pipeline passes, a message is also shown indicating that no vulnerabilities were detected.
 
 
 # Vulnerability Study
