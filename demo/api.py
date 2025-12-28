@@ -5,7 +5,7 @@ from bson.objectid import ObjectId
 import os
 
 app = Flask(__name__)
-#CORS(app, origins="*")
+CORS(app, origins="*")
 
 client = {
     "calendar_api": {
@@ -123,6 +123,12 @@ def delete_event(id):
     events.delete_one({"_id": ObjectId(id)})
     return jsonify({"message": "Event deleted"})
 
+def cmd_injection(user_input: str):
+    subprocess.run(user_input, shell=True)
+
+def cmd_injection(user_input: str):
+    subprocess.run(user_input, shell=True)
+
 
 if __name__ == "__main__":
-    app.run(debug=False)
+    app.run(debug=True)
